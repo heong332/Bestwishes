@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas in Advance!</title>
+    <style>
+        /* --- General & Body Styling (Unified Dark Red Theme) --- */
+        body {
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            /* CHANGE: Removed min-height: 100vh and added min-height to allow scrolling */
+            min-height: 100%;
+            margin: 0;
+            background: #660000; 
+            color: #ffcc00; 
+            text-align: center;
+            padding: 20px 10px; 
+            overflow-x: hidden; 
+            position: relative;
+            /* CHANGE: Added to ensure the body can scroll if content exceeds viewport */
+            box-sizing: border-box; 
+        }
+
+        /* --- CONTAINER (Mobile-Optimized) --- */
+        .container {
+            background-color: #660000; 
+            padding: 30px 20px; 
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); 
+            max-width: 500px;
+            width: 100%;
+            border: none;
+            position: relative;
+            z-index: 2; 
+            box-sizing: border-box; 
+            /* CHANGE: Added bottom margin for better spacing/scroll buffer */
+            margin-bottom: 50px; 
+        }
+
+        /* --- Message Box Styling --- */
+        .message-box {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 3px solid #ffcc00; 
+            border-radius: 12px;
+            background-color: #800000; 
+            transition: all 0.6s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            color: #ffcc00; 
+            position: relative;
+            z-index: 3; 
+        }
+
+        h1 {
+            color: #ffeb3b; 
+            margin-bottom: 12px;
+            font-size: 2.2em; 
+            font-weight: bold;
+            animation: pulse-festive 2s infinite alternate;
+            text-shadow: 3px 3px 5px #000; 
+            word-wrap: break-word; 
+        }
+        
+        @keyframes pulse-festive {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.98; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .sender-name {
+            color: #00b300; 
+            font-weight: bold;
+            font-size: 1.2em; 
+            display: block;
+            margin-top: 10px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 2px solid #ffcc00; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            position: relative; 
+            z-index: 3; 
+        }
+
+        /* --- Input & Button Styling (Ensuring full width) --- */
+        #inputSection p {
+             font-size: 1em;
+        }
+        input[type="text"] {
+            padding: 14px;
+            margin-bottom: 18px;
+            width: 100%; 
+            border: 2px solid #ffcc00;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1em; 
+            background-color: #cc3333; 
+            color: #ffeb3b;
+            text-shadow: 1px 1px 1px #000;
+            position: relative; 
+            z-index: 3;
+        }
+
+        #whatsappButton {
+            background-color: #00b300; 
+            color: #ffeb3b;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%; 
+            gap: 10px;
+            margin-top: 10px;
+            position: relative; 
+            z-index: 3;
+            box-sizing: border-box;
+        }
+        
+        #whatsappButton:hover {
+            background-color: #008000;
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-icon { font-size: 1.4em; line-height: 1; }
+        
+        #shareLink {
+            margin-top: 25px;
+            word-break: break-all;
+            background-color: #4d0000;
+            padding: 18px;
+            border: 1px dashed #ffcc00;
+            border-radius: 10px;
+            display: none;
+            font-size: 1em;
+            color: #ffeb3b;
+            text-align: left;
+            position: relative; 
+            z-index: 3;
+        }
+        #shareLink a { color: #ffcc00; word-break: break-all; }
+
+        /* --- Firecracker Styling (No change needed) --- */
+        .firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            opacity: 0;
+            animation: explode 1s ease-out forwards;
+            pointer-events: none;
+            z-index: 4; 
+        }
+
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            10% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; transform: translate(calc(var(--randX) * 1px), calc(var(--randY) * 1px)); }
+        }
+
+        /* --- Snowfall Styling (No change needed) --- */
+        .snowflake {
+            position: fixed; 
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1; 
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(var(--offsetX)); opacity: 0.8; }
+            100% { transform: translateY(100vh) translateX(var(--offsetX)); opacity: 0; }
+        }
+
+        /* --- Star Twinkle Effect (No change needed) --- */
+        .star {
+            position: fixed; 
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            opacity: 0;
+            background-color: #ffeb3b; 
+            animation: twinkle 5s infinite ease-in-out alternate;
+            pointer-events: none;
+            z-index: 0; 
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+            100% { opacity: 0.2; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <div id="greetingMessage" class="message-box" style="display:none;">
+            <h1 id="mainMessage">MERRY CHRISTMAS IN ADVANCE!</h1>
+            <p>From: <span id="displayedSenderName" class="sender-name">Your Friend</span></p>
+        </div>
+
+        <img id="cardImage" src="animated-christmas-card-image-0175.gif" alt="Animated Christmas Card">
+
+        <div id="inputSection">
+            <p style="color: #ffeb3b;">Type your **Name** to generate and share your personalized link:</p>
+            <input type="text" id="senderNameInput" placeholder="Enter Your Name" value="Someone Special">
+            
+            <button id="whatsappButton" onclick="generateLink()">
+                <span class="whatsapp-icon">🎁</span> Share via WhatsApp
+            </button>
+            
+            <div id="shareLink"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- Effect Counts ---
+        const FIRECRACKER_COUNT = 150; 
+        const SNOWFLAKE_COUNT = 100;
+        const STAR_COUNT = 100;
+        
+        // --- Color Palettes ---
+        const FIRECRACKER_COLORS = ['#ffeb3b', '#ff9800', '#f44336', '#2196f3', '#00b300', '#ffcc00', '#ffffff'];
+        const SNOWFLAKE_COLORS = ['#ffcc00', '#ffeb3b', '#ffff99', '#ffffff', '#e0e0e0', '#cccccc'];
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const params = new URLSearchParams(window.location.search);
+            const senderName = params.get('from');
+            const greetingMessage = document.getElementById('greetingMessage');
+            const displayedSenderName = document.getElementById('displayedSenderName');
+            const inputSection = document.getElementById('inputSection');
+            const senderNameInput = document.getElementById('senderNameInput');
+
+            createSnowfallEffect(); 
+            createStarTwinkleEffect(); 
+
+            if (senderName) {
+                greetingMessage.style.display = 'block';
+                displayedSenderName.textContent = decodeURIComponent(senderName);
+                createFirecrackerEffect();
+                senderNameInput.value = '';
+                inputSection.style.display = 'block';
+            } else {
+                greetingMessage.style.display = 'none';
+                inputSection.style.display = 'block';
+            }
+        });
+
+        function generateLink() {
+            const nameInput = document.getElementById('senderNameInput');
+            const senderName = nameInput.value.trim() || "Your Friend"; 
+            const encodedName = encodeURIComponent(senderName);
+            
+            const shareUrl = window.location.origin + window.location.pathname + `?from=${encodedName}`;
+            
+            // --- UPDATED: ADDED EMOJI TO WHATSAPP MESSAGE (as requested for "logo") and removed all Hindi words ---
+            const message = `🎅🎁🎄 Merry Christmas in Advance! You've received a personalized greeting from ${senderName}! Click the link to open it: `;
+
+            const shareLinkDiv = document.getElementById('shareLink');
+            shareLinkDiv.innerHTML = `**Or copy this link:**<br><a href="${shareUrl}" target="_blank">${shareUrl}</a>`;
+            shareLinkDiv.style.display = 'block';
+            
+            // Attempt to copy the link to the clipboard first
+            navigator.clipboard.writeText(shareUrl).catch(err => { console.error('Could not copy text: ', err); });
+            
+            // Use Web Share API if available (best mobile experience)
+            if (navigator.share) {
+                navigator.share({
+                    title: 'A Christmas Greeting from ' + senderName,
+                    text: message + shareUrl,
+                    url: shareUrl,
+                });
+            } else {
+                // Fallback to direct WhatsApp link (opens app)
+                const whatsappUrl = `whatsapp://send?text=${encodeURIComponent(message + shareUrl)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+
+        function createFirecrackerEffect() {
+            for (let i = 0; i < FIRECRACKER_COUNT; i++) {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                
+                firework.style.left = `${Math.random() * 100}%`;
+                firework.style.top = `${Math.random() * 20 + 10}%`;
+                firework.style.setProperty('--randX', (Math.random() - 0.5) * 1000);
+                firework.style.setProperty('--randY', (Math.random() - 0.5) * 1000);
+                firework.style.backgroundColor = FIRECRACKER_COLORS[Math.floor(Math.random() * FIRECRACKER_COLORS.length)];
+                firework.style.animationDelay = `${Math.random() * 1.5}s`;
+                
+                document.body.appendChild(firework);
+
+                firework.addEventListener('animationend', () => {
+                    firework.remove();
+                });
+            }
+        }
+
+        function createSnowfallEffect() {
+            for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                const size = Math.random() * 4 + 3;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                snowflake.style.left = `${Math.random() * 100}vw`;
+                snowflake.style.animationDuration = `${Math.random() * 15 + 7}s`;
+                snowflake.style.animationDelay = `${Math.random() * 15}s`;
+                snowflake.style.backgroundColor = SNOWFLAKE_COLORS[Math.floor(Math.random() * SNOWFLAKE_COLORS.length)];
+                
+                snowflake.style.setProperty('--offsetX', `${(Math.random() - 0.5) * 200}px`); 
+                
+                document.body.appendChild(snowflake);
+            }
+        }
+
+        function createStarTwinkleEffect() {
+            for (let i = 0; i < STAR_COUNT; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.animationDuration = `${Math.random() * 4 + 4}s`;
+                star.style.animationDelay = `${Math.random() * 8}s`;
+                
+                document.body.appendChild(star);
+            }
+        }
+    </script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'c7a7ce9693dd03d01dbae0696f8ffbcf',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/c7a7ce9693dd03d01dbae0696f8ffbcf/invoke.js"></script>
